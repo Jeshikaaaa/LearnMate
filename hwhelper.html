@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Homework Helper - LearnMate</title>
+<style>
+/* ─── GLOBAL STYLES ────────────────────────────────────────── */
+:root {
+  --radius: 12px;
+  --blue: #3b82f6;
+  --blue-dark: #2563eb;
+  --gray-200: #e5e7eb;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #f9fafb;
+  color: #111827;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 60px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.logo { font-size: 20px; font-weight: 700; color: var(--blue); }
+
+.main-nav a {
+  margin: 0 12px;
+  font-size: 14px;
+  color: #374151;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.main-nav a.active,
+.main-nav a:hover { background: #eef2ff; color: var(--blue); }
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.user-menu .logout { color: #6b7280; }
+
+.hw-helper-container { max-width: 800px; margin: 40px auto; padding: 0 16px; }
+
+.intro h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+.intro p { font-size: 16px; color: #6b7280; }
+
+.helper-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-top: 24px;
+}
+
+.helper-card h2 { font-size: 20px; margin-bottom: 8px; }
+.helper-card .description { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+
+.helper-card form { display: flex; flex-direction: column; gap: 16px; }
+
+#file-upload-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+#file-upload-btn:hover { background: #f3f4f6; }
+
+.upload-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f3f4f6;
+  padding: 8px 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+}
+
+.upload-text { color: #6b7280; font-size: 14px; }
+
+/* hide real file input */
+#file-upload { display: none; }
+
+#problem-input {
+  width: 100%;
+  min-height: 100px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+#get-help-btn {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#get-help-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#get-help-btn:hover:not(:disabled) { background: var(--blue-dark); }
+
+/* ─── AI CHAT ───────────────────────────────────────────────── */
+.chat-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+  max-width: 800px;
+  padding: 16px 32px 32px;
+  margin-top: 24px;
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.chat-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.chat-avatar {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.chat-top h3 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.chat-top p  { font-size: 12px; color: var(--gray-500); }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 8px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.msg { display: flex; gap: 10px; align-items: flex-end; }
+.msg.user { flex-direction: row-reverse; }
+
+.msg-avatar {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+
+.msg-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.msg.ai { flex-direction: row; }
+.msg.ai .msg-bubble { background: #f9fafb; border: 1px solid var(--gray-200); border-bottom-left-radius: 4px; }
+.msg.user .msg-bubble { background: var(--blue); color: white; border-bottom-right-radius: 4px; }
+
+.typing-indicator { display: flex; gap: 5px; }
+.typing-dot { width: 7px; height: 7px; background: var(--gray-400); border-radius: 50%; animation: typingBounce 1.2s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce {
+  0%,60%,100% { transform: translateY(0); opacity: 0.6; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+.chat-input-area {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  margin-top: 10px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  background: white;
+}
+
+.chat-input-area textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  resize: none;
+  font-size: 14px;
+  font-family: inherit;
+  min-height: 24px;
+  max-height: 120px;
+  outline: none;
+  line-height: 1.5;
+  padding: 2px 0;
+}
+
+.chat-send-btn {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+
+.chat-send-btn:hover { background: var(--blue-dark); transform: scale(1.05); }
+.chat-send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="logo">LearnMate</div>
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="lessons.html">Lessons</a>
+    <a href="hwhelper.html" class="active">Homework Helper</a>
+  </nav>
+  <div class="user-menu">
+    <span class="username">Hi, abc! 👋</span>
+    <a href="#" class="logout">Logout</a>
+  </div>
+</header>
+
+<main class="hw-helper-container">
+  <section class="intro">
+    <h1>AI Homework Helper</h1>
+    <p>Get help understanding your homework problems with explanations and hints — no direct answers!</p>
+  </section>
+
+  <section class="helper-card">
+    <h2>AI Homework Helper</h2>
+    <p class="description">Upload your homework or paste a problem below. The AI will help you understand it without giving you the direct answer!</p>
+    <form id="hw-form">
+      <label for="file-upload">Upload Homework or Type Problem:</label>
+      <div class="upload-area">
+        <button type="button" id="file-upload-btn">Upload File</button>
+        <span class="upload-text">or type below</span>
+        <input type="file" id="file-upload" />
+      </div>
+      <textarea id="problem-input" placeholder="Paste your homework problem here..."></textarea>
+      <button type="submit" id="get-help-btn" disabled>Get Help</button>
+    </form>
+  </section>
+
+  <section class="chat-wrapper" id="chatSection" style="display:none;">
+    <div class="chat-top">
+      <div class="chat-avatar">🤖</div>
+      <div>
+        <h3>AI Homework Helper</h3>
+        <p>Helping you learn, not just giving answers!</p>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-area">
+      <textarea id="chatInput" placeholder="Ask a follow-up question..."></textarea>
+      <button class="chat-send-btn" id="chatSendBtn">➤</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// ─── ELEMENTS ─────────────────────────────────────────────
+const problemInput = document.getElementById('problem-input');
+const getHelpBtn = document.getElementById('get-help-btn');
+const fileUploadBtn = document.getElementById('file-upload-btn');
+const fileUpload = document.getElementById('file-upload');
+const chatSection = document.getElementById('chatSection');
+const chatMessages = document.getElementById('chatMessages');
+const chatInput = document.getElementById('chatInput');
+const chatSendBtn = document.getElementById('chatSendBtn');
+
+// ─── FILE UPLOAD ─────────────────────────────────────────
+fileUploadBtn.addEventListener('click', ()=> fileUpload.click());
+fileUpload.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if(file && file.type === "text/plain"){
+    const reader = new FileReader();
+    reader.onload = e => {
+      problemInput.value = e.target.result;
+      getHelpBtn.disabled = false;
+    };
+    reader.readAsText(file);
+  }
+});
+
+// ─── ENABLE BUTTON ON TYPING ─────────────────────────────
+problemInput.addEventListener('input', () => getHelpBtn.disabled = problemInput.value.trim()==="");
+
+// ─── ESCAPE HTML ─────────────────────────────────────────
+function escHtml(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
+
+// ─── ADD MESSAGE ──────────────────────────────────────────
+function addMsg(sender,text){
+  const row = document.createElement('div');
+  row.className = `msg ${sender==='user'?'user':'ai'}`;
+  row.innerHTML = `<div class="msg-avatar">${sender==='user'?'👤':'🤖'}</div>
+                   <div class="msg-bubble">${escHtml(text)}</div>`;
+  chatMessages.appendChild(row);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// ─── TYPING INDICATOR ────────────────────────────────────
+function showTyping(){
+  const t = document.createElement('div');
+  t.className='msg ai'; t.id='typingRow';
+  t.innerHTML=`<div class="msg-avatar">🤖</div>
+               <div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  chatMessages.appendChild(t);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+function removeTyping(){ const t=document.getElementById('typingRow'); if(t) t.remove(); }
+
+// ─── GET HELP ─────────────────────────────────────────────
+getHelpBtn.addEventListener('click', e=>{
+  e.preventDefault();
+  const problem = problemInput.value.trim();
+  if(!problem){ alert("Type your problem first!"); return; }
+  chatSection.style.display='block';
+  chatMessages.innerHTML='';
+  showTyping();
+  getHelpBtn.disabled=true; getHelpBtn.textContent='Thinking...';
+  setTimeout(()=>{
+    removeTyping();
+    addMsg('ai', `I've read your problem: "${problem}"\nHere's a hint to get you started! 💡`);
+    setTimeout(()=>{
+      showTyping();
+      setTimeout(()=>{
+        removeTyping();
+        addMsg('ai',"Think about the keywords in your question. Break it down step by step!");
+        getHelpBtn.disabled=false; getHelpBtn.textContent='Get Help';
+      },800);
+    },400);
+  },800);
+});
+
+// ─── CHAT FOLLOW-UP ──────────────────────────────────────
+chatSendBtn.addEventListener('click', sendFollowUp);
+chatInput.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendFollowUp(); }
+});
+
+function getResponse(){
+  
+}
+
+function sendFollowUp(){
+  const msg=chatInput.value.trim();
+  if(!msg) return;
+  chatInput.value=''; chatInput.style.height='auto';
+  addMsg('user',msg);
+  showTyping();
+  setTimeout(()=>{
+    removeTyping();
+    addMsg('ai',"Keep thinking critically! Focus on breaking your question into smaller pieces.");
+  },800);
+}
+
+// ─── AUTO RESIZE TEXTAREA ───────────────────────────────
+chatInput.addEventListener('input',function(){
+  this.style.height='auto';
+  this.style.height=Math.min(this.scrollHeight,120)+'px';
+});
+</script>
+</body>
+</html>

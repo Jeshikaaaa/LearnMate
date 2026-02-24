@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="300" viewBox="0 0 1400 300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#b8cce4"/>
+      <stop offset="100%" style="stop-color:#d4e8f0"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="1400" height="300" fill="url(#bg)"/>
+  
+  <!-- Pencil 1 - Yellow (tall, center-left) -->
+  <g transform="translate(320, -20) rotate(3)">
+    <rect x="0" y="0" width="38" height="280" fill="#F5C842"/>
+    <rect x="0" y="0" width="38" height="18" fill="#E8B830"/>
+    <polygon points="0,280 38,280 19,320" fill="#D4956A"/>
+    <polygon points="10,305 28,305 19,320" fill="#3a2a1a"/>
+    <rect x="0" y="18" width="38" height="8" fill="#d4a820"/>
+    <rect x="2" y="26" width="34" height="250" fill="#F7D050"/>
+  </g>
+  
+  <!-- Pencil 2 - Red (shorter) -->
+  <g transform="translate(420, 30) rotate(-2)">
+    <rect x="0" y="0" width="36" height="240" fill="#E84040"/>
+    <rect x="0" y="0" width="36" height="16" fill="#c42020"/>
+    <polygon points="0,240 36,240 18,278" fill="#D4956A"/>
+    <polygon points="9,262 27,262 18,278" fill="#3a2a1a"/>
+    <rect x="0" y="16" width="36" height="7" fill="#b01a1a"/>
+    <rect x="2" y="23" width="32" height="215" fill="#f05050"/>
+  </g>
+  
+  <!-- Pencil 3 - Blue (tall) -->
+  <g transform="translate(510, -40) rotate(1)">
+    <rect x="0" y="0" width="36" height="300" fill="#3B82F6"/>
+    <rect x="0" y="0" width="36" height="16" fill="#2563eb"/>
+    <polygon points="0,300 36,300 18,340" fill="#D4956A"/>
+    <polygon points="9,322 27,322 18,340" fill="#3a2a1a"/>
+    <rect x="0" y="16" width="36" height="7" fill="#1d4ed8"/>
+    <rect x="2" y="23" width="32" height="275" fill="#60a5fa"/>
+  </g>
+  
+  <!-- Pencil 4 - Green -->
+  <g transform="translate(600, 10) rotate(-3)">
+    <rect x="0" y="0" width="36" height="260" fill="#22C55E"/>
+    <rect x="0" y="0" width="36" height="16" fill="#16a34a"/>
+    <polygon points="0,260 36,260 18,300" fill="#D4956A"/>
+    <polygon points="9,282 27,282 18,300" fill="#3a2a1a"/>
+    <rect x="0" y="16" width="36" height="7" fill="#15803d"/>
+    <rect x="2" y="23" width="32" height="235" fill="#4ade80"/>
+  </g>
+  
+  <!-- Pencil 5 - Orange -->
+  <g transform="translate(690, -10) rotate(4)">
+    <rect x="0" y="0" width="36" height="290" fill="#F97316"/>
+    <rect x="0" y="0" width="36" height="16" fill="#ea6c00"/>
+    <polygon points="0,290 36,290 18,330" fill="#D4956A"/>
+    <polygon points="9,312 27,312 18,330" fill="#3a2a1a"/>
+    <rect x="0" y="16" width="36" height="7" fill="#c2510a"/>
+    <rect x="2" y="23" width="32" height="265" fill="#fb923c"/>
+  </g>
+  
+  <!-- Pencil 6 - Purple -->
+  <g transform="translate(780, 20) rotate(-1)">
+    <rect x="0" y="0" width="36" height="250" fill="#A855F7"/>
+    <rect x="0" y="0" width="36" height="16" fill="#9333ea"/>
+    <polygon points="0,250 36,250 18,290" fill="#D4956A"/>
+    <polygon points="9,272 27,272 18,290" fill="#3a2a1a"/>
+    <rect x="0" y="16" width="36" height="7" fill="#7e22ce"/>
+    <rect x="2" y="23" width="32" height="225" fill="#c084fc"/>
+  </g>
+  
+  <!-- Pencil 7 - Teal -->
+  <g transform="translate(865, -30) rotate(2)">
+    <rect x="0" y="0" width="36" height="310" fill="#14B8A6"/>
+    <rect x="0" y="0" width="36" height="16" fill="#0d9488"/>
+    <polygon points="0,310 36,310 18,350" fill="#D4956A"/>
+    <polygon points="9,332 27,332 18,350" fill="#3a2a1a"/>
+    <rect x="0" y="16" width="36" height="7" fill="#0f766e"/>
+    <rect x="2" y="23" width="32" height="285" fill="#2dd4bf"/>
+  </g>
+
+  <!-- Pencil 8 - Yellow again -->
+  <g transform="translate(950, 5) rotate(-4)">
+    <rect x="0" y="0" width="36" height="270" fill="#EAB308"/>
+    <rect x="0" y="0" width="36" height="16" fill="#ca8a04"/>
+    <polygon points="0,270 36,270 18,310" fill="#D4956A"/>
+    <polygon points="9,292 27,292 18,310" fill="#3a2a1a"/>
+    <rect x="0" y="16" width="36" height="7" fill="#a16207"/>
+    <rect x="2" y="23" width="32" height="245" fill="#fde047"/>
+  </g>
+  
+  <!-- Overlay gradient for text readability -->
+  <linearGradient id="overlay" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:0.85"/>
+    <stop offset="50%" style="stop-color:#1e3a5f;stop-opacity:0.6"/>
+    <stop offset="100%" style="stop-color:#1e3a5f;stop-opacity:0.1"/>
+  </linearGradient>
+  <rect width="1400" height="300" fill="url(#overlay)"/>
+</svg>

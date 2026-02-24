@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnMate - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <a class="nav-link" href="hwhelper.html"></a>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">📚</div>
+    <div>
+      <div class="nav-title">LearnMate</div>
+      <div class="nav-subtitle">Your AI Learning Companion</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html">Home</a>
+    <a class="nav-link" href="lessons.html">Lessons</a>
+    <a class="nav-link" href="hwhelper.html">Homework Helper</a>
+  </div>
+  <div class="nav-right">
+    <span>Hi, <span id="userName"></span>! 👋</span>
+    <a class="btn-logout" href="#" onclick="doLogout()">↪ Logout</a>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<div class="hero">
+  <div class="hero-bg" style="background-image:url('hero.svg'); background-size:cover; background-position:center; opacity:1;"></div>
+  <h1>Transform Learning into Adventure! 🚀</h1>
+  <p>Turn any lesson into a fun story, get simple explanations, create quizzes, and get homework help—all in one place!</p>
+</div>
+
+<!-- MAIN FEATURE CARDS -->
+<div class="home-cards">
+  <a class="home-card" href="lessons.html">
+    <div class="home-card-icon" style="background:#eff6ff; font-size:32px;">📗</div>
+    <h3>Lesson Modes</h3>
+    <p>Transform lessons into stories, simple explanations, cartoon scripts, and more!</p>
+  </a>
+  <a class="home-card" href="hwhelper.html">
+    <div class="home-card-icon" style="background:#f5f3ff; font-size:32px;">🔍</div>
+    <h3>Homework Helper</h3>
+    <p>Get hints and explanations for your homework without direct answers.</p>
+  </a>
+  <a class="home-card" href="lessons.html?tab=quiz">
+    <div class="home-card-icon" style="background:#f0fdf4; font-size:32px;">✅</div>
+    <h3>Quiz Generator</h3>
+    <p>Create fun quizzes from any lesson to test your knowledge.</p>
+  </a>
+</div>
+
+<!-- MODE QUICK LINKS -->
+<div class="mode-grid">
+  <a class="mode-card story" href="lessons.html?tab=story">
+    <div class="mode-icon">✨</div>
+    <h4>Story Mode</h4>
+    <p>Fun stories for kids</p>
+  </a>
+  <a class="mode-card simple" href="lessons.html?tab=simple">
+    <div class="mode-icon">💡</div>
+    <h4>Simple Explanation</h4>
+    <p>Easy to understand</p>
+  </a>
+  <a class="mode-card cartoon" href="lessons.html?tab=cartoon">
+    <div class="mode-icon">🎬</div>
+    <h4>Cartoon Script</h4>
+    <p>Animated scene scripts</p>
+  </a>
+  <a class="mode-card summary" href="lessons.html?tab=summary">
+    <div class="mode-icon">📖</div>
+    <h4>Summarize</h4>
+    <p>Quick lesson summaries</p>
+  </a>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

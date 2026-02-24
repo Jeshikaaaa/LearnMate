@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnMate - Lessons</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">📚</div>
+    <div>
+      <div class="nav-title">LearnMate</div>
+      <div class="nav-subtitle">Your AI Learning Companion</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html">Home</a>
+    <a class="nav-link" href="lessons.html">Lessons</a>
+    <a class="nav-link" href="hwhelper.html">Homework Helper</a>
+  </div>
+  <div class="nav-right">
+    <span>Hi, <span id="userName"></span>! 👋</span>
+    <a class="btn-logout" href="#" onclick="doLogout()">↪ Logout</a>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="page-content">
+  <div class="page-header">
+    <div class="page-title-icon">
+      <span id="lessonPageIcon" style="font-size:28px;">📖</span>
+      <h1 id="lessonPageTitle">Lesson Modes</h1>
+    </div>
+    <p id="lessonPageSubtitle">Select a lesson and explore different ways to learn and understand the content.</p>
+  </div>
+
+  <div class="select-box">
+    <label>Select a Lesson</label>
+    <select id="lessonSelect" onchange="loadContent()">
+      <option>Photosynthesis: How Plants Make Food</option>
+      <option>The Water Cycle</option>
+      <option>Newton's Laws of Motion</option>
+      <option>World War II: Key Events</option>
+      <option>The Solar System</option>
+      <option>Human Digestive System</option>
+      <option>Introduction to Fractions</option>
+      <option>Shakespeare's Romeo and Juliet</option>
+    </select>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-tab active" data-tab="summary" onclick="setTab('summary')">📖 Summarize</button>
+    <button class="mode-tab" data-tab="story"   onclick="setTab('story')">✨ Story Mode</button>
+    <button class="mode-tab" data-tab="simple"  onclick="setTab('simple')">💡 Simple Explanation</button>
+    <button class="mode-tab" data-tab="cartoon" onclick="setTab('cartoon')">🎬 Cartoon Script</button>
+    <button class="mode-tab" data-tab="quiz"    onclick="setTab('quiz')">❓ Quiz Generator</button>
+  </div>
+
+  <div id="contentArea">
+    <div class="loading"><div class="spinner"></div> Generating content...</div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/lessons.js"></script>
+</body>
+</html>
